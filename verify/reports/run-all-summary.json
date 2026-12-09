@@ -1,0 +1,22 @@
+{
+  "startedAt": "2026-12-09T20:47:03.724Z",
+  "base": "http://127.0.0.1:4280",
+  "steps": [
+    {
+      "script": "perf-check.mjs",
+      "code": 0
+    },
+    {
+      "script": "scenario.mjs",
+      "code": 0
+    }
+  ],
+  "perfPass": true,
+  "scenarioSummary": {
+    "total": 71,
+    "passed": 71,
+    "failed": 0
+  },
+  "finishedAt": "2026-12-09T20:47:39.578Z",
+  "pass": true
+}

@@ -253,3 +253,80 @@ h2 {
 }
 .status-legend { display: flex; flex-wrap: wrap; gap: 12px; margin: 0 0 10px; font-size: 12px; color: var(--muted); }
 .legend-item { background: #eef2f7; border-radius: 999px; padding: 2px 10px; }
+
+/* ===== Cookie 依据撤回续办链路 ===== */
+.notice-bar {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  margin: 0 0 12px; padding: 10px 14px; border-radius: 8px; font-size: 13px;
+  border: 1px solid var(--border); background: #fff;
+}
+.notice-bar.ok { border-color: #86c79a; background: #eef9f1; color: #1d6b3a; }
+.notice-bar.info { border-color: #b9d3f5; background: #eef5ff; color: #1c4f9c; }
+.notice-close { border: none; background: none; font-size: 18px; line-height: 1; cursor: pointer; color: inherit; }
+
+.status-pill {
+  display: inline-block; padding: 1px 9px; border-radius: 999px; font-size: 12px;
+  border: 1px solid var(--border); background: #f1f5f9; color: #475569; white-space: nowrap;
+}
+.status-pill[data-status="已确认"] { background: #e7f6ec; border-color: #9bd8b0; color: #176b34; }
+.status-pill[data-status="已撤回"] { background: #fdeceb; border-color: #f2b4ae; color: #b42318; }
+.status-pill[data-status="待确认"] { background: #fff4e0; border-color: #f0cf94; color: #9a5b06; }
+.status-pill[data-status="草稿"] { background: #eef2f7; color: #5b6776; }
+
+.linkage-cell, .usage-cell { min-width: 230px; max-width: 340px; }
+.basis-line { margin-bottom: 4px; }
+.basis-code {
+  display: inline-block; font-size: 12px; padding: 2px 8px; border-radius: 6px;
+  border: 1px solid var(--border); background: #f8fafc; color: #334155;
+  max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.basis-code.basis-ok { border-color: #9bd8b0; background: #eef9f1; color: #176b34; }
+.basis-code.basis-invalid { border-color: #f2b4ae; background: #fdeceb; color: #b42318; }
+.basis-code.basis-replacement { border-color: #9cc3f5; background: #eef5ff; color: #1c4f9c; }
+.receipt-line { display: flex; flex-wrap: wrap; gap: 4px; margin: 4px 0; }
+.receipt-chip {
+  font-size: 11px; padding: 1px 7px; border-radius: 999px;
+  background: #f1f5f9; border: 1px solid var(--border); color: #334155;
+  max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.linkage-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px; }
+.linkage-actions .link { min-height: auto; font-size: 12px; }
+.continue-link { font-weight: 700; }
+.usage-chip {
+  display: inline-block; font-size: 11px; margin: 0 4px 4px 0; padding: 1px 8px;
+  border-radius: 6px; background: #eef2f7; border: 1px solid var(--border); color: #334155;
+}
+.muted { color: var(--muted); font-size: 12px; }
+
+.records-modal { width: min(720px, 100%); }
+.drawer-code { font-size: 13px; color: var(--muted); margin: 0 0 12px; }
+.link-section { margin-bottom: 16px; }
+.link-section h4 { margin: 0 0 8px; font-size: 14px; color: #192e27; }
+.link-line { font-size: 13px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.receipt-card {
+  border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px;
+  margin-bottom: 10px; background: #fafdfb;
+}
+.receipt-card header { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; }
+.receipt-card header strong { font-size: 13px; color: #175849; }
+.receipt-no { font-family: "IBM Plex Mono", monospace; font-size: 12px; color: #50665e; }
+.receipt-card p { margin: 5px 0; font-size: 12.5px; line-height: 1.55; }
+.receipt-note { color: #50665e; }
+
+.continue-modal { width: min(620px, 100%); }
+.continue-context {
+  background: #f6f9f7; border: 1px solid var(--border); border-radius: 8px;
+  padding: 10px 12px; margin-bottom: 12px; font-size: 13px; line-height: 1.7;
+}
+.continue-context p { margin: 2px 0; }
+.continue-message { font-size: 13px; line-height: 1.6; margin: 8px 0; padding: 8px 10px; border-radius: 6px; background: #fdeceb; border: 1px solid #f2b4ae; }
+.continue-message.ok-text { background: #eef9f1; border-color: #9bd8b0; color: #176b34; }
+.continue-message.error-text { color: #b42318; }
+.continue-success {
+  margin: 8px 0; padding: 10px 12px; border-radius: 8px; font-size: 13px;
+  background: #e7f6ec; border: 1px solid #9bd8b0; color: #176b34;
+}
+.create-field select {
+  width: 100%; box-sizing: border-box; border: 1px solid #9eafa4; border-radius: 6px;
+  padding: 8px; font: inherit; background: #fff;
+}

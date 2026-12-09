@@ -1,0 +1,244 @@
+{
+  "generatedAt": "2026-12-09T20:47:06.496Z",
+  "base": "http://127.0.0.1:4280",
+  "chrome": "/opt/s11-playwright-browsers/chromium-1194/chrome-linux/chrome",
+  "criterion": "590 条登记：记录行与确认按钮出现时点，已收到 JS（gzip 响应体字节 / CDP 线上字节）合计 < 45000 B",
+  "case3": {
+    "label": "3-records",
+    "rowsExpected": 3,
+    "rowsRendered": 3,
+    "confirmButtonsOnPage": 3,
+    "milestoneMs": 63,
+    "cacheDisabled": true,
+    "budget": 45000,
+    "jsCountAtMilestone": 8,
+    "jsBytesBodyAtMilestone": 41854,
+    "jsBytesCdpAtMilestone": 43972,
+    "jsBytesBodyAllSettled": 41854,
+    "jsBytesCdpAllSettled": 43972,
+    "passBodyBudget": true,
+    "passCdpBudget": true,
+    "pass": true,
+    "requestsAtMilestone": [
+      {
+        "file": "vue-vendor-vZbBBM3X.js",
+        "bodyBytes": 28017,
+        "cdpEncoded": 28283,
+        "encoding": "gzip"
+      },
+      {
+        "file": "local-service-CXfvXeKk.js",
+        "bodyBytes": 4407,
+        "cdpEncoded": 4672,
+        "encoding": "gzip"
+      },
+      {
+        "file": "WorkbenchView-Db63O4HZ.js",
+        "bodyBytes": 3356,
+        "cdpEncoded": 3621,
+        "encoding": "gzip"
+      },
+      {
+        "file": "app-D4UGn4BL.js",
+        "bodyBytes": 2344,
+        "cdpEncoded": 2609,
+        "encoding": "gzip"
+      },
+      {
+        "file": "seed-Dc4-1JAk.js",
+        "bodyBytes": 2038,
+        "cdpEncoded": 2303,
+        "encoding": "gzip"
+      },
+      {
+        "file": "cookie-usage-BISCQn3b.js",
+        "bodyBytes": 745,
+        "cdpEncoded": 1009,
+        "encoding": "gzip"
+      },
+      {
+        "file": "BasisUsageCell-CbrvcAdx.js",
+        "bodyBytes": 548,
+        "cdpEncoded": 812,
+        "encoding": "gzip"
+      },
+      {
+        "file": "modulepreload-polyfill-B5Qt9EMX.js",
+        "bodyBytes": 399,
+        "cdpEncoded": 663,
+        "encoding": "gzip"
+      }
+    ],
+    "requestsAll": [
+      {
+        "file": "vue-vendor-vZbBBM3X.js",
+        "bodyBytes": 28017,
+        "cdpEncoded": 28283,
+        "encoding": "gzip",
+        "loadedAfterMilestone": false
+      },
+      {
+        "file": "local-service-CXfvXeKk.js",
+        "bodyBytes": 4407,
+        "cdpEncoded": 4672,
+        "encoding": "gzip",
+        "loadedAfterMilestone": false
+      },
+      {
+        "file": "WorkbenchView-Db63O4HZ.js",
+        "bodyBytes": 3356,
+        "cdpEncoded": 3621,
+        "encoding": "gzip",
+        "loadedAfterMilestone": false
+      },
+      {
+        "file": "app-D4UGn4BL.js",
+        "bodyBytes": 2344,
+        "cdpEncoded": 2609,
+        "encoding": "gzip",
+        "loadedAfterMilestone": false
+      },
+      {
+        "file": "seed-Dc4-1JAk.js",
+        "bodyBytes": 2038,
+        "cdpEncoded": 2303,
+        "encoding": "gzip",
+        "loadedAfterMilestone": false
+      },
+      {
+        "file": "cookie-usage-BISCQn3b.js",
+        "bodyBytes": 745,
+        "cdpEncoded": 1009,
+        "encoding": "gzip",
+        "loadedAfterMilestone": false
+      },
+      {
+        "file": "BasisUsageCell-CbrvcAdx.js",
+        "bodyBytes": 548,
+        "cdpEncoded": 812,
+        "encoding": "gzip",
+        "loadedAfterMilestone": false
+      },
+      {
+        "file": "modulepreload-polyfill-B5Qt9EMX.js",
+        "bodyBytes": 399,
+        "cdpEncoded": 663,
+        "encoding": "gzip",
+        "loadedAfterMilestone": false
+      }
+    ]
+  },
+  "case590": {
+    "label": "590-records",
+    "rowsExpected": 590,
+    "rowsRendered": 590,
+    "confirmButtonsOnPage": 590,
+    "milestoneMs": 207,
+    "cacheDisabled": true,
+    "budget": 45000,
+    "jsCountAtMilestone": 7,
+    "jsBytesBodyAtMilestone": 39816,
+    "jsBytesCdpAtMilestone": 41669,
+    "jsBytesBodyAllSettled": 39816,
+    "jsBytesCdpAllSettled": 41669,
+    "passBodyBudget": true,
+    "passCdpBudget": true,
+    "pass": true,
+    "requestsAtMilestone": [
+      {
+        "file": "vue-vendor-vZbBBM3X.js",
+        "bodyBytes": 28017,
+        "cdpEncoded": 28283,
+        "encoding": "gzip"
+      },
+      {
+        "file": "local-service-CXfvXeKk.js",
+        "bodyBytes": 4407,
+        "cdpEncoded": 4672,
+        "encoding": "gzip"
+      },
+      {
+        "file": "WorkbenchView-Db63O4HZ.js",
+        "bodyBytes": 3356,
+        "cdpEncoded": 3621,
+        "encoding": "gzip"
+      },
+      {
+        "file": "app-D4UGn4BL.js",
+        "bodyBytes": 2344,
+        "cdpEncoded": 2609,
+        "encoding": "gzip"
+      },
+      {
+        "file": "cookie-usage-BISCQn3b.js",
+        "bodyBytes": 745,
+        "cdpEncoded": 1009,
+        "encoding": "gzip"
+      },
+      {
+        "file": "BasisUsageCell-CbrvcAdx.js",
+        "bodyBytes": 548,
+        "cdpEncoded": 812,
+        "encoding": "gzip"
+      },
+      {
+        "file": "modulepreload-polyfill-B5Qt9EMX.js",
+        "bodyBytes": 399,
+        "cdpEncoded": 663,
+        "encoding": "gzip"
+      }
+    ],
+    "requestsAll": [
+      {
+        "file": "vue-vendor-vZbBBM3X.js",
+        "bodyBytes": 28017,
+        "cdpEncoded": 28283,
+        "encoding": "gzip",
+        "loadedAfterMilestone": false
+      },
+      {
+        "file": "local-service-CXfvXeKk.js",
+        "bodyBytes": 4407,
+        "cdpEncoded": 4672,
+        "encoding": "gzip",
+        "loadedAfterMilestone": false
+      },
+      {
+        "file": "WorkbenchView-Db63O4HZ.js",
+        "bodyBytes": 3356,
+        "cdpEncoded": 3621,
+        "encoding": "gzip",
+        "loadedAfterMilestone": false
+      },
+      {
+        "file": "app-D4UGn4BL.js",
+        "bodyBytes": 2344,
+        "cdpEncoded": 2609,
+        "encoding": "gzip",
+        "loadedAfterMilestone": false
+      },
+      {
+        "file": "cookie-usage-BISCQn3b.js",
+        "bodyBytes": 745,
+        "cdpEncoded": 1009,
+        "encoding": "gzip",
+        "loadedAfterMilestone": false
+      },
+      {
+        "file": "BasisUsageCell-CbrvcAdx.js",
+        "bodyBytes": 548,
+        "cdpEncoded": 812,
+        "encoding": "gzip",
+        "loadedAfterMilestone": false
+      },
+      {
+        "file": "modulepreload-polyfill-B5Qt9EMX.js",
+        "bodyBytes": 399,
+        "cdpEncoded": 663,
+        "encoding": "gzip",
+        "loadedAfterMilestone": false
+      }
+    ]
+  },
+  "pass": true
+}

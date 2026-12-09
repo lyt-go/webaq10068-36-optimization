@@ -1,7 +1,12 @@
 import { MODULE_BY_KEY } from '@/data/modules'
 import { allRows, listRows, resetRows, saveRows } from '@/data/local-store'
 import type { ActionResult, EntryRow, ModuleMeta, OverviewResult, PageResult } from '@/data/types'
-import { domainFor } from '@/domain'
+import { loadDomain } from './domain-loader'
+
+// 撤回续办链路的拦截/留痕逻辑只在执行动作时按需加载，不进首屏关键块。
+async function continuationHooks() {
+  return import('@/features/policy-continuation')
+}
 
 // 会写进数据的「往回走」动作：命中就把这条记录标成异常态，看板上能一眼看出来。
 const NEGATIVE_ACTIONS = ['撤回', '撤销', '作废', '拒绝', '驳回', '停用', '忽略', '下线', '回滚']
@@ -29,9 +34,10 @@ export function listEntries(key: string, filters: Record<string, string> = {}): 
   return { items: matched, total: matched.length, page: 1, size: matched.length }
 }
 
-export function createEntry(key: string, values: Record<string, string>): ActionResult {
+export async function createEntry(key: string, values: Record<string, string>): Promise<ActionResult> {
   const meta = moduleMeta(key)
-  const missing = domainFor(key).validate(values)
+  const domain = await loadDomain(key)
+  const missing = domain.validate(values)
   if (missing.length) {
     return { ok: false, message: `缺少必填字段：${missing.join('、')}` }
   }
@@ -45,12 +51,13 @@ export function createEntry(key: string, values: Record<string, string>): Action
     abnormal: false,
   }
   saveRows(key, [...rows, entry])
-  return { ok: true, message: `${meta.entity}已登记` }
+  return { ok: true, message: `${meta.entity}已登记`, id }
 }
 
-export function runAction(key: string, id: number, action: string): ActionResult {
+export async function runAction(key: string, id: number, action: string): Promise<ActionResult> {
   const meta = moduleMeta(key)
-  const target = domainFor(key).actionTarget(action)
+  const domain = await loadDomain(key)
+  const target = domain.actionTarget(action)
   if (!target) {
     return { ok: false, message: `${meta.entity}没有登记「${action}」这个动作` }
   }
@@ -59,16 +66,25 @@ export function runAction(key: string, id: number, action: string): ActionResult
   if (index < 0) {
     return { ok: false, message: `没有找到编号为 ${id} 的${meta.entity}` }
   }
+  const row = rows[index]
   const hold = meta.hold
   if (hold && action === hold.action) {
-    const link = rows[index][hold.match_field]
-    if (!link || listRows(hold.source).some(row => row[hold.match_field] === link && row.status === hold.source_status)) {
+    const link = row[hold.match_field]
+    if (!link || listRows(hold.source).some((item) => item[hold.match_field] === link && item.status === hold.source_status)) {
       return { ok: false, message: hold.message }
     }
   }
+
+  // Cookie 依据撤回后的跨模块拦截：不能凭失效依据把事项直接办结。
+  const { guardCompletion, recordGenericCompletion } = await continuationHooks()
+  const guard = guardCompletion(key, row, action)
+  if (!guard.ok) {
+    return { ok: false, message: guard.message ?? '当前办理依据不满足条件' }
+  }
+
   const lastStatus = meta.statuses[meta.statuses.length - 1]
   const updated: EntryRow = {
-    ...rows[index],
+    ...row,
     status: target,
     pending: target !== lastStatus && target !== '已确认',
     abnormal: NEGATIVE_ACTIONS.some((verb) => action.startsWith(verb)),
@@ -76,11 +92,17 @@ export function runAction(key: string, id: number, action: string): ActionResult
   const next = [...rows]
   next[index] = updated
   saveRows(key, next)
+
+  // 完成类动作留下办理回执（原次确认 / 原依据追踪），重复提交幂等。
+  const receiptResult = recordGenericCompletion(key, updated, action)
+  if (receiptResult) {
+    return receiptResult
+  }
   return { ok: true, message: `${meta.entity}已${action}，当前状态「${target}」` }
 }
 
-export function resetModule(key: string): PageResult {
-  resetRows(key)
+export async function resetModule(key: string): Promise<PageResult> {
+  await resetRows(key)
   return listEntries(key)
 }
 
@@ -100,7 +122,7 @@ export function exportEntries(
   for (const row of filterRows(listRows(key), filters)) {
     lines.push([row.id, ...meta.fields.map((field) => row[field] ?? ''), row.status].map(csvCell).join(','))
   }
-  return { filename: `${meta.key}.csv`, content: `\uFEFF${lines.join('\n')}` }
+  return { filename: `${meta.key}.csv`, content: `﻿${lines.join('\n')}` }
 }
 
 export function downloadEntries(key: string, filters: Record<string, string> = {}): void {

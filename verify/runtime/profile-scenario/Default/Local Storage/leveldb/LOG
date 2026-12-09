@@ -1,0 +1,5 @@
+2026/12/09-20:47:37.955 1109 Reusing MANIFEST /workspace/verify/runtime/profile-scenario/Default/Local Storage/leveldb/MANIFEST-000001
+2026/12/09-20:47:37.958 1109 Recovering log #4
+2026/12/09-20:47:37.959 1109 Level-0 table #6: started
+2026/12/09-20:47:37.961 1109 Level-0 table #6: 18724 bytes OK
+2026/12/09-20:47:37.962 1109 Delete type=0 #4

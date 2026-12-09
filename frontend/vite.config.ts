@@ -19,7 +19,16 @@ export default defineConfig({
   },
   build: {
     outDir: 'dist',
-    rollupOptions: { input: { app: 'index.html', desk: 'desk.html' } },
+    rollupOptions: {
+      input: { app: 'index.html', desk: 'desk.html' },
+      output: {
+        // Vue 运行时作为稳定的供应商块单独切出，便于首屏体积核算与缓存。
+        // 路由已改为 src/router 下的极小 history 路由，不再打入 vue-router。
+        manualChunks: {
+          'vue-vendor': ['vue'],
+        },
+      },
+    },
     sourcemap: process.env.INTERNAL_DEBUG === '1' ? 'hidden' : false,
   },
 })

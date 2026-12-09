@@ -1,0 +1,694 @@
+{
+  "generatedAt": "2026-12-09T20:47:39.477Z",
+  "base": "http://127.0.0.1:4281",
+  "profileDir": "/workspace/verify/runtime/profile-scenario",
+  "summary": {
+    "total": 71,
+    "passed": 71,
+    "failed": 0
+  },
+  "checks": [
+    {
+      "name": "侧边栏导航可进入 Cookie 策略页（history 路由）",
+      "ok": true,
+      "detail": "http://127.0.0.1:4281/cookie"
+    },
+    {
+      "name": "原始 Cookie 策略 P1 已登记并确认",
+      "ok": true,
+      "detail": "id=4"
+    },
+    {
+      "name": "表单事项 F1 已登记并关联原依据 P1",
+      "ok": true,
+      "detail": "f1Id=4"
+    },
+    {
+      "name": "重定向事项 R1 已登记并关联原依据 P1",
+      "ok": true,
+      "detail": "r1Id=4"
+    },
+    {
+      "name": "F1 执行确认提交成功并提示原次回执",
+      "ok": true,
+      "detail": "表单已确认，原次确认回执 FORM-RC-0004-01 已留存，采用策略 COOK-2001×"
+    },
+    {
+      "name": "F1 状态为已确认（原次确认保留）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "F1 办理记录中恰有 1 笔原次确认回执",
+      "ok": true,
+      "detail": "[\"receipt-FORM-RC-0004-01\"]"
+    },
+    {
+      "name": "F1 原次回执记录了当时采用的策略 P1",
+      "ok": true,
+      "detail": "FORM-RC-0004-01 basis=COOK-2001"
+    },
+    {
+      "name": "R1 保持待确认（尚未追踪）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Cookie 策略 P1 已撤回",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Cookie 页显示 P1 被 F1/R1 两个事项引用",
+      "ok": true,
+      "detail": "表单提交#4·原依据 | 重定向链#4·原依据"
+    },
+    {
+      "name": "重开后浏览器与缓存禁用会话就绪",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "重开后 F1 仍是已确认（此前确认不变）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "重开后 F1 原依据归属仍为 P1 且显示已撤回",
+      "ok": true,
+      "detail": "原依据 COOK-2001 · 已撤回"
+    },
+    {
+      "name": "重开后 F1 表格仍能查回原次回执芯片（含 P1）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "已确认表单再次执行确认提交：原回执保留且不重复开单",
+      "ok": true,
+      "detail": "原次确认回执 FORM-RC-0004-01 已保留（当时采用策略 COOK-2001），重复提交不另开回执；撤回后的新办理请走「续办提交」。×"
+    },
+    {
+      "name": "重复确认后 F1 回执仍只有原次 1 笔",
+      "ok": true,
+      "detail": "[\"receipt-FORM-RC-0004-01\"]"
+    },
+    {
+      "name": "表单凭已撤回原策略 P1 续办被拒绝且无新回执",
+      "ok": true,
+      "detail": "不能沿用已撤回的依据 COOK-2001 完成新办理：该 Cookie 策略已撤回。请登记并确认一份替代策略后，在同一原事项上续办。"
+    },
+    {
+      "name": "拒绝提示明确要求登记并确认替代策略",
+      "ok": true,
+      "detail": "不能沿用已撤回的依据 COOK-2001 完成新办理：该 Cookie 策略已撤回。请登记并确认一份替代策略后，在同一原事项上续办。"
+    },
+    {
+      "name": "重开后 R1 仍是待确认原待办",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "撤回后重定向链直接追踪被拦截（不再把待办改成已确认）",
+      "ok": true,
+      "detail": "原依据 Cookie 策略 COOK-2001 当前状态为「已撤回」，已不能用于新办理。请先登记并确认一份替代策略，再从该重定向链的「续办追踪」入口选择有效依据续办。"
+    },
+    {
+      "name": "被拦截后 R1 状态仍为待确认",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "重定向凭已撤回 P1 续办被拒绝",
+      "ok": true,
+      "detail": "不能沿用已撤回的依据 COOK-2001 完成新办理：该 Cookie 策略已撤回。请登记并确认一份替代策略后，在同一原事项上续办。"
+    },
+    {
+      "name": "候选策略 P9 已登记为草稿（未确认）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "替代策略 P2 已登记并确认（新的确认已完成）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "选择未确认策略 P9 续办被拒（必须先完成新确认）",
+      "ok": true,
+      "detail": "替代依据 COOK-2009 当前状态为「草稿」，还不是有效依据；请先在 Cookie策略 页执行「确认策略」完成新的确认。"
+    },
+    {
+      "name": "F1 用已确认替代策略 P2 完成实际续办并生成新回执",
+      "ok": true,
+      "detail": "表单提交续办完成，新回执 FORM-CX-0004-02 已生成，采用替代策略 COOK-2002 | 有效回执 FORM-CX-0004-02 已留存，采用策略编号 COOK-2002"
+    },
+    {
+      "name": "F1 新回执号可解析",
+      "ok": true,
+      "detail": "FORM-CX-0004-02"
+    },
+    {
+      "name": "F1 新回执显示采用替代策略编号 P2",
+      "ok": true,
+      "detail": "COOK-2002"
+    },
+    {
+      "name": "F1 同次续办重复提交幂等（返回同一回执、未重复开单）",
+      "ok": true,
+      "detail": "同一次续办的有效回执 FORM-CX-0004-02 已保留（采用替代策略 COOK-2002），本次重复提交未重复开单。"
+    },
+    {
+      "name": "F1 记录共 2 笔回执：原次(P1) + 续办(P2)",
+      "ok": true,
+      "detail": "[\"receipt-FORM-RC-0004-01\",\"receipt-FORM-CX-0004-02\"]"
+    },
+    {
+      "name": "F1 两笔回执分别采用 P1 与 P2",
+      "ok": true,
+      "detail": "[\"COOK-2001\",\"COOK-2002\"]"
+    },
+    {
+      "name": "F1 新回执卡片可按回执号查回且含 P2",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "F1 表格显示最近续办依据 P2（原归属 P1 不变）",
+      "ok": true,
+      "detail": "续办依据 COOK-2002 · 已确认"
+    },
+    {
+      "name": "R1 取得有效替代依据 P2 后完成追踪跳转并生成回执",
+      "ok": true,
+      "detail": "重定向链追踪完成，新回执 REDI-RT-0004-01 已生成，采用替代策略 COOK-2002 | 有效回执 REDI-RT-0004-01 已留存，采用策略编号 COOK-2002"
+    },
+    {
+      "name": "R1 追踪回执号可解析",
+      "ok": true,
+      "detail": "REDI-RT-0004-01"
+    },
+    {
+      "name": "R1 追踪回执显示采用替代策略编号 P2",
+      "ok": true,
+      "detail": "COOK-2002"
+    },
+    {
+      "name": "R1 对话框重复提交幂等（同一追踪回执）",
+      "ok": true,
+      "detail": "同一次续办的有效回执 REDI-RT-0004-01 已保留（采用替代策略 COOK-2002），本次重复提交未重复开单。"
+    },
+    {
+      "name": "R1 续办后状态落为已确认",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "R1 再次点追踪跳转返回既有回执不重复",
+      "ok": true,
+      "detail": "该重定向链已完成追踪，回执 REDI-RT-0004-01 已存在（采用策略 COOK-2002）×"
+    },
+    {
+      "name": "R1 记录中恰有 1 笔追踪回执（P2）",
+      "ok": true,
+      "detail": "[\"receipt-REDI-RT-0004-01\"]"
+    },
+    {
+      "name": "R1 追踪回执可查回且注明替代策略 P2 与原待办 P1 撤回",
+      "ok": true,
+      "detail": "追踪回执REDI-RT-0004-01动作：续办追踪 ｜ 事项：https://chain-2001.example/start ｜ 时间：2026-12-09 20:47:19采用替代策略编号：COOK-2002（办理时状态：已确认）原待办依据 COOK-2001 已撤回；本次在同一重定向链上采用替代策略 COOK-2002 完成实际追踪跳转"
+    },
+    {
+      "name": "二次重开后 F1 仍已确认",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "重开后 F1 查回原次确认 + 新回执共 2 笔",
+      "ok": true,
+      "detail": "[\"receipt-FORM-RC-0004-01\",\"receipt-FORM-CX-0004-02\"]"
+    },
+    {
+      "name": "重开后 F1 回执号与此前一致（无重复）",
+      "ok": true,
+      "detail": "[\"FORM-CX-0004-02\",\"FORM-RC-0004-01\"]"
+    },
+    {
+      "name": "重开后重复提交 F1 续办仍只保留同一有效回执",
+      "ok": true,
+      "detail": "同一次续办的有效回执 FORM-CX-0004-02 已保留（采用替代策略 COOK-2002），本次重复提交未重复开单。"
+    },
+    {
+      "name": "二次重开后 R1 仍已确认",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "重开后 R1 查回原待办事项与这次追踪回执（1 笔）",
+      "ok": true,
+      "detail": "[\"receipt-REDI-RT-0004-01\"]"
+    },
+    {
+      "name": "重开后重复提交 R1 追踪仍只保留同一回执",
+      "ok": true,
+      "detail": "同一次续办的有效回执 REDI-RT-0004-01 已保留（采用替代策略 COOK-2002），本次重复提交未重复开单。"
+    },
+    {
+      "name": "控制组策略 P3 已确认且全程不撤回",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "控制组表单 CF1 补关联 P3 后走原有确认正常办结",
+      "ok": true,
+      "detail": "表单已确认，原次确认回执 FORM-RC-0005-01 已留存，采用策略 COOK-3001×"
+    },
+    {
+      "name": "控制组表单回执采用 P3",
+      "ok": true,
+      "detail": "FORM-RC-0005-01 COOK-3001"
+    },
+    {
+      "name": "控制组重定向 CR1 凭未撤回 P3 走原有追踪正常办结",
+      "ok": true,
+      "detail": "追踪跳转已完成，回执 REDI-RT-0005-01 已留存，采用策略 COOK-3001×"
+    },
+    {
+      "name": "控制组重定向回执采用 P3（原有办理正常）",
+      "ok": true,
+      "detail": "[\"receipt-REDI-RT-0005-01\"]"
+    },
+    {
+      "name": "第二轮 F2 原次确认采用 P4",
+      "ok": true,
+      "detail": "FORM-RC-0006-01 COOK-4001"
+    },
+    {
+      "name": "第二轮：撤回 P4 后已关闭并重新打开浏览器",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "第二轮 F2 凭撤回 P4 办理被拒",
+      "ok": true,
+      "detail": "不能沿用已撤回的依据 COOK-4001 完成新办理：该 Cookie 策略已撤回。请登记并确认一份替代策略后，在同一原事项上续办。"
+    },
+    {
+      "name": "第二轮 R2 直接追踪被 P4 撤回拦截且仍待确认",
+      "ok": true,
+      "detail": "原依据 Cookie 策略 COOK-4001 当前状态为「已撤回」，已不能用于新办理。请先登记并确认一份替代策略，再从该重定向链的「续办追踪」入口选择有效依据续办。"
+    },
+    {
+      "name": "第二轮 F2 用 P5 完成续办并留新回执",
+      "ok": true,
+      "detail": "表单提交续办完成，新回执 FORM-CX-0006-02 已生成，采用替代策略 COOK-4002"
+    },
+    {
+      "name": "第二轮 R2 用 P5 完成追踪并留回执",
+      "ok": true,
+      "detail": "重定向链追踪完成，新回执 REDI-RT-0006-01 已生成，采用替代策略 COOK-4002"
+    },
+    {
+      "name": "第二轮重开后 F2 两笔回执齐全（P4 原确认 + P5 续办）",
+      "ok": true,
+      "detail": "{\"ids\":[\"receipt-FORM-RC-0006-01\",\"receipt-FORM-CX-0006-02\"],\"bases\":[\"COOK-4001\",\"COOK-4002\"]}"
+    },
+    {
+      "name": "第二轮重开后 R2 追踪回执为 P5 且注明原 P4 撤回",
+      "ok": true,
+      "detail": "追踪回执REDI-RT-0006-01动作：续办追踪 ｜ 事项：https://chain-4001.example/start ｜ 时间：2026-12-09 20:47:37采用替代策略编号：COOK-4002（办理时状态：已确认）原待办依据 COOK-4001 已撤回；本次在同一重定向链上采用替代策略 COOK-4002 完成实际追踪跳转"
+    },
+    {
+      "name": "数据层：F1 回执恰好 2 笔且编号/幂等键唯一",
+      "ok": true,
+      "detail": "[[\"FORM-RC-0004-01\",\"COOK-2001\",\"original:form:4\"],[\"FORM-CX-0004-02\",\"COOK-2002\",\"continuation:form:4:COOK-2002\"]]"
+    },
+    {
+      "name": "数据层：R1 回执恰好 1 笔且采用 P2",
+      "ok": true,
+      "detail": "[[\"REDI-RT-0004-01\",\"COOK-2002\"]]"
+    },
+    {
+      "name": "数据层：控制组 CF1/CR1 各 1 笔且均为 P3",
+      "ok": true,
+      "detail": "{\"cf\":[\"COOK-3001\"],\"cr\":[\"COOK-3001\"]}"
+    },
+    {
+      "name": "数据层：第二轮 F2=2 笔(P4/P5)、R2=1 笔(P5)",
+      "ok": true,
+      "detail": "{\"f2\":[[\"original\",\"COOK-4001\"],[\"continuation\",\"COOK-4002\"]],\"r2\":[[\"tracking\",\"COOK-4002\"]]}"
+    },
+    {
+      "name": "数据层：所有回执均归属本事项键（无跨事项借用记录）",
+      "ok": true,
+      "detail": "total receipts=8"
+    },
+    {
+      "name": "数据层：原依据归属固定（F1/R1=P1，F2/R2=P4），最近采用更新为替代",
+      "ok": true,
+      "detail": "{\"bF1\":{\"itemModule\":\"form\",\"itemId\":4,\"itemCode\":\"FORM-2001\",\"originalBasisId\":4,\"originalBasisCode\":\"COOK-2001\",\"boundAt\":\"2026-12-09 20:47:09\",\"currentBasisId\":6,\"currentBasisCode\":\"COOK-2002\",\"updatedAt\":\"2026-12-09 20:47:19\"},\"bR1\":{\"itemModule\":\"redirect\",\"itemId\":4,\"itemCode\":\"https://chain-2001.example/start\",\"originalBasisId\":4,\"originalBasisCode\":\"COOK-2001\",\"boundAt\":\"2026-12-09 20:47:11\",\"currentBasisId\":6,\"currentBasisCode\":\"COOK-2002\",\"updatedAt\":\"2026-12-09 20:47:19\"},\"bF2\":{\"itemModule\":\"form\",\"itemId\":6,\"itemCode\":\"FORM-4001\",\"originalBasisId\":8,\"originalBasisCode\":\"COOK-4001\",\"boundAt\":\"2026-12-09 20:47:29\",\"currentBasisId\":9,\"currentBasisCode\":\"COOK-4002\",\"updatedAt\":\"2026-12-09 20:47:37\"},\"bR2\":{\"itemModule\":\"redirect\",\"itemId\":6,\"itemCode\":\"https://chain-4001.example/s"
+    },
+    {
+      "name": "数据层：P1/P4 已撤回，P2/P5/P3 已确认，P9 草稿",
+      "ok": true,
+      "detail": "{\"Cookie策略样例1\":\"草稿\",\"Cookie策略样例2\":\"待确认\",\"Cookie策略样例3\":\"已确认\",\"COOK-2001\":\"已撤回\",\"COOK-2009\":\"草稿\",\"COOK-2002\":\"已确认\",\"COOK-3001\":\"已确认\",\"COOK-4001\":\"已撤回\",\"COOK-4002\":\"已确认\"}"
+    },
+    {
+      "name": "浏览器无未捕获页面异常",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "浏览器控制台无脚本错误",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "consoleErrors": [],
+  "pageErrors": [],
+  "storageSnapshot": {
+    "cookie": [
+      {
+        "id": 1,
+        "code": "Cookie策略样例1",
+        "status": "草稿"
+      },
+      {
+        "id": 2,
+        "code": "Cookie策略样例2",
+        "status": "待确认"
+      },
+      {
+        "id": 3,
+        "code": "Cookie策略样例3",
+        "status": "已确认"
+      },
+      {
+        "id": 4,
+        "code": "COOK-2001",
+        "status": "已撤回"
+      },
+      {
+        "id": 5,
+        "code": "COOK-2009",
+        "status": "草稿"
+      },
+      {
+        "id": 6,
+        "code": "COOK-2002",
+        "status": "已确认"
+      },
+      {
+        "id": 7,
+        "code": "COOK-3001",
+        "status": "已确认"
+      },
+      {
+        "id": 8,
+        "code": "COOK-4001",
+        "status": "已撤回"
+      },
+      {
+        "id": 9,
+        "code": "COOK-4002",
+        "status": "已确认"
+      }
+    ],
+    "form": [
+      {
+        "id": 1,
+        "code": "FORM-0001",
+        "status": "草稿"
+      },
+      {
+        "id": 2,
+        "code": "FORM-0002",
+        "status": "待确认"
+      },
+      {
+        "id": 3,
+        "code": "FORM-0003",
+        "status": "已确认"
+      },
+      {
+        "id": 4,
+        "code": "FORM-2001",
+        "status": "已确认"
+      },
+      {
+        "id": 5,
+        "code": "FORM-3001",
+        "status": "已确认"
+      },
+      {
+        "id": 6,
+        "code": "FORM-4001",
+        "status": "已确认"
+      }
+    ],
+    "redirect": [
+      {
+        "id": 1,
+        "code": "重定向链样例1",
+        "status": "草稿"
+      },
+      {
+        "id": 2,
+        "code": "重定向链样例2",
+        "status": "待确认"
+      },
+      {
+        "id": 3,
+        "code": "重定向链样例3",
+        "status": "已确认"
+      },
+      {
+        "id": 4,
+        "code": "https://chain-2001.example/start",
+        "status": "已确认"
+      },
+      {
+        "id": 5,
+        "code": "https://chain-3001.example/start",
+        "status": "已确认"
+      },
+      {
+        "id": 6,
+        "code": "https://chain-4001.example/start",
+        "status": "已确认"
+      }
+    ],
+    "bindings": {
+      "form:4": {
+        "itemModule": "form",
+        "itemId": 4,
+        "itemCode": "FORM-2001",
+        "originalBasisId": 4,
+        "originalBasisCode": "COOK-2001",
+        "boundAt": "2026-12-09 20:47:09",
+        "currentBasisId": 6,
+        "currentBasisCode": "COOK-2002",
+        "updatedAt": "2026-12-09 20:47:19"
+      },
+      "redirect:4": {
+        "itemModule": "redirect",
+        "itemId": 4,
+        "itemCode": "https://chain-2001.example/start",
+        "originalBasisId": 4,
+        "originalBasisCode": "COOK-2001",
+        "boundAt": "2026-12-09 20:47:11",
+        "currentBasisId": 6,
+        "currentBasisCode": "COOK-2002",
+        "updatedAt": "2026-12-09 20:47:19"
+      },
+      "form:5": {
+        "itemModule": "form",
+        "itemId": 5,
+        "itemCode": "FORM-3001",
+        "originalBasisId": 7,
+        "originalBasisCode": "COOK-3001",
+        "boundAt": "2026-12-09 20:47:25"
+      },
+      "redirect:5": {
+        "itemModule": "redirect",
+        "itemId": 5,
+        "itemCode": "https://chain-3001.example/start",
+        "originalBasisId": 7,
+        "originalBasisCode": "COOK-3001",
+        "boundAt": "2026-12-09 20:47:26"
+      },
+      "form:6": {
+        "itemModule": "form",
+        "itemId": 6,
+        "itemCode": "FORM-4001",
+        "originalBasisId": 8,
+        "originalBasisCode": "COOK-4001",
+        "boundAt": "2026-12-09 20:47:29",
+        "currentBasisId": 9,
+        "currentBasisCode": "COOK-4002",
+        "updatedAt": "2026-12-09 20:47:37"
+      },
+      "redirect:6": {
+        "itemModule": "redirect",
+        "itemId": 6,
+        "itemCode": "https://chain-4001.example/start",
+        "originalBasisId": 8,
+        "originalBasisCode": "COOK-4001",
+        "boundAt": "2026-12-09 20:47:31",
+        "currentBasisId": 9,
+        "currentBasisCode": "COOK-4002",
+        "updatedAt": "2026-12-09 20:47:37"
+      }
+    },
+    "receipts": {
+      "form:4": [
+        {
+          "receiptNo": "FORM-RC-0004-01",
+          "kind": "original",
+          "action": "确认提交",
+          "itemModule": "form",
+          "itemId": 4,
+          "itemCode": "FORM-2001",
+          "basisModule": "cookie",
+          "basisId": 4,
+          "basisCode": "COOK-2001",
+          "basisStatusAtUse": "已确认",
+          "seq": 1,
+          "idempotencyKey": "original:form:4",
+          "createdAt": "2026-12-09T20:47:12.216Z",
+          "createdAtLabel": "2026-12-09 20:47:12",
+          "note": "表单原次确认，采用登记时关联的 Cookie 策略 COOK-2001"
+        },
+        {
+          "receiptNo": "FORM-CX-0004-02",
+          "kind": "continuation",
+          "action": "续办提交",
+          "itemModule": "form",
+          "itemId": 4,
+          "itemCode": "FORM-2001",
+          "basisModule": "cookie",
+          "basisId": 6,
+          "basisCode": "COOK-2002",
+          "basisStatusAtUse": "已确认",
+          "seq": 2,
+          "idempotencyKey": "continuation:form:4:COOK-2002",
+          "createdAt": "2026-12-09T20:47:19.062Z",
+          "createdAtLabel": "2026-12-09 20:47:19",
+          "note": "撤回后续办：原次确认回执 FORM-RC-0004-01 与原依据 COOK-2001 保留不变；本次在同一原事项上采用替代策略 COOK-2002 完成续办"
+        }
+      ],
+      "redirect:4": [
+        {
+          "receiptNo": "REDI-RT-0004-01",
+          "kind": "tracking",
+          "action": "续办追踪",
+          "itemModule": "redirect",
+          "itemId": 4,
+          "itemCode": "https://chain-2001.example/start",
+          "basisModule": "cookie",
+          "basisId": 6,
+          "basisCode": "COOK-2002",
+          "basisStatusAtUse": "已确认",
+          "seq": 1,
+          "idempotencyKey": "tracking:redirect:4:COOK-2002",
+          "createdAt": "2026-12-09T20:47:19.929Z",
+          "createdAtLabel": "2026-12-09 20:47:19",
+          "note": "原待办依据 COOK-2001 已撤回；本次在同一重定向链上采用替代策略 COOK-2002 完成实际追踪跳转"
+        }
+      ],
+      "form:5": [
+        {
+          "receiptNo": "FORM-RC-0005-01",
+          "kind": "original",
+          "action": "确认提交",
+          "itemModule": "form",
+          "itemId": 5,
+          "itemCode": "FORM-3001",
+          "basisModule": "cookie",
+          "basisId": 7,
+          "basisCode": "COOK-3001",
+          "basisStatusAtUse": "已确认",
+          "seq": 1,
+          "idempotencyKey": "original:form:5",
+          "createdAt": "2026-12-09T20:47:25.491Z",
+          "createdAtLabel": "2026-12-09 20:47:25",
+          "note": "表单原次确认，采用登记时关联的 Cookie 策略 COOK-3001"
+        }
+      ],
+      "redirect:5": [
+        {
+          "receiptNo": "REDI-RT-0005-01",
+          "kind": "tracking",
+          "action": "追踪跳转",
+          "itemModule": "redirect",
+          "itemId": 5,
+          "itemCode": "https://chain-3001.example/start",
+          "basisModule": "cookie",
+          "basisId": 7,
+          "basisCode": "COOK-3001",
+          "basisStatusAtUse": "已确认",
+          "seq": 1,
+          "idempotencyKey": "tracking:redirect:5:COOK-3001",
+          "createdAt": "2026-12-09T20:47:27.492Z",
+          "createdAtLabel": "2026-12-09 20:47:27",
+          "note": "按原关联 Cookie 策略 COOK-3001 完成追踪跳转"
+        }
+      ],
+      "form:6": [
+        {
+          "receiptNo": "FORM-RC-0006-01",
+          "kind": "original",
+          "action": "确认提交",
+          "itemModule": "form",
+          "itemId": 6,
+          "itemCode": "FORM-4001",
+          "basisModule": "cookie",
+          "basisId": 8,
+          "basisCode": "COOK-4001",
+          "basisStatusAtUse": "已确认",
+          "seq": 1,
+          "idempotencyKey": "original:form:6",
+          "createdAt": "2026-12-09T20:47:30.824Z",
+          "createdAtLabel": "2026-12-09 20:47:30",
+          "note": "表单原次确认，采用登记时关联的 Cookie 策略 COOK-4001"
+        },
+        {
+          "receiptNo": "FORM-CX-0006-02",
+          "kind": "continuation",
+          "action": "续办提交",
+          "itemModule": "form",
+          "itemId": 6,
+          "itemCode": "FORM-4001",
+          "basisModule": "cookie",
+          "basisId": 9,
+          "basisCode": "COOK-4002",
+          "basisStatusAtUse": "已确认",
+          "seq": 2,
+          "idempotencyKey": "continuation:form:6:COOK-4002",
+          "createdAt": "2026-12-09T20:47:37.044Z",
+          "createdAtLabel": "2026-12-09 20:47:37",
+          "note": "撤回后续办：原次确认回执 FORM-RC-0006-01 与原依据 COOK-4001 保留不变；本次在同一原事项上采用替代策略 COOK-4002 完成续办"
+        }
+      ],
+      "redirect:6": [
+        {
+          "receiptNo": "REDI-RT-0006-01",
+          "kind": "tracking",
+          "action": "续办追踪",
+          "itemModule": "redirect",
+          "itemId": 6,
+          "itemCode": "https://chain-4001.example/start",
+          "basisModule": "cookie",
+          "basisId": 9,
+          "basisCode": "COOK-4002",
+          "basisStatusAtUse": "已确认",
+          "seq": 1,
+          "idempotencyKey": "tracking:redirect:6:COOK-4002",
+          "createdAt": "2026-12-09T20:47:37.743Z",
+          "createdAtLabel": "2026-12-09 20:47:37",
+          "note": "原待办依据 COOK-4001 已撤回；本次在同一重定向链上采用替代策略 COOK-4002 完成实际追踪跳转"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,3 @@
+2026/12/09-20:47:33.600 1082 Reusing MANIFEST /workspace/verify/runtime/profile-scenario/Default/shared_proto_db/metadata/MANIFEST-000001
+2026/12/09-20:47:33.602 1082 Recovering log #3
+2026/12/09-20:47:33.603 1082 Reusing old log /workspace/verify/runtime/profile-scenario/Default/shared_proto_db/metadata/000003.log 
